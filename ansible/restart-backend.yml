@@ -1,0 +1,9 @@
+---
+- name: Recover Smart Tour Guide Backend
+  hosts: local
+  connection: local
+  become: false
+
+  tasks:
+    - name: Restart backend container
+      command: docker restart smart-tour-backend

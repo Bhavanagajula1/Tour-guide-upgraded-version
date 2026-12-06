@@ -1,15 +1,19 @@
-version: '3'
 
 services:
-
   backend:
     build: ./backend
+    container_name: smart-tour-backend
+    restart: always
     ports:
       - "5000:5000"
+    environment:
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY}
 
   frontend:
     build: ./frontend
+    container_name: smart-tour-frontend
+    restart: always
     ports:
-      - "8080:80"
+      - "8081:80"
     depends_on:
       - backend
